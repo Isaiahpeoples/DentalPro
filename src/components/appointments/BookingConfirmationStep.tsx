@@ -1,7 +1,9 @@
+import { ChevronLeftIcon } from "lucide-react";
 import { APPOINTMENT_TYPES } from "@/lib/utils";
 import { Button } from "../ui/button";
-import { ChevronLeftIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 import DoctorInfo from "./DoctorInfo";
 
 interface BookingConfirmationStepProps {
@@ -10,6 +12,9 @@ interface BookingConfirmationStepProps {
   selectedTime: string;
   selectedType: string;
   isBooking: boolean;
+  isDemo?: boolean;
+  confirmationEmail: string;
+  onConfirmationEmailChange: (email: string) => void;
   onBack: () => void;
   onConfirm: () => void;
   onModify: () => void;
@@ -21,6 +26,9 @@ function BookingConfirmationStep({
   selectedTime,
   selectedType,
   isBooking,
+  isDemo = false,
+  confirmationEmail,
+  onConfirmationEmailChange,
   onBack,
   onConfirm,
   onModify,
@@ -78,11 +86,40 @@ function BookingConfirmationStep({
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Cost</p>
-              <p className="font-medium text-primary">{appointmentType?.price}</p>
+              <p className="font-medium text-primary">
+                {appointmentType?.price}
+              </p>
             </div>
           </div>
         </CardContent>
       </Card>
+
+      {isDemo && (
+        <Card className="max-w-2xl">
+          <CardHeader>
+            <CardTitle>Confirmation email</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Label htmlFor="demo-confirmation-email">
+              Send the confirmation to your email (optional)
+            </Label>
+            <Input
+              id="demo-confirmation-email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={confirmationEmail}
+              onChange={(event) =>
+                onConfirmationEmailChange(event.target.value)
+              }
+            />
+            <p className="text-sm text-muted-foreground">
+              The demo account uses a shared inbox. Enter your own email if you
+              want to receive this confirmation.
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
       {/* action buttons */}
       <div className="flex gap-4">

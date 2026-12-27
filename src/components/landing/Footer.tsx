@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 function Footer() {
   return (
@@ -17,7 +18,7 @@ function Footer() {
               <span className="font-semibold text-lg">Dental Pro</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              AI-powered dental assistance that actually helps.
+              Book dental visits and get general guidance from an AI assistant.
             </p>
           </div>
 
@@ -25,19 +26,19 @@ function Footer() {
             <h4 className="font-medium mb-3">Product</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-foreground">
+                <a href="/#how-it-works" className="hover:text-foreground">
                   How it works
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
+                <a href="/#pricing" className="hover:text-foreground">
                   Pricing
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
+                <Link href="/help" className="hover:text-foreground">
                   FAQ
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -46,19 +47,19 @@ function Footer() {
             <h4 className="font-medium mb-3">Support</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-foreground">
+                <Link href="/help" className="hover:text-foreground">
                   Help center
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
+                <Link href="/contact" className="hover:text-foreground">
                   Contact us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
-                  Status
-                </a>
+                <Link href="/about" className="hover:text-foreground">
+                  About
+                </Link>
               </li>
             </ul>
           </div>
@@ -67,26 +68,29 @@ function Footer() {
             <h4 className="font-medium mb-3">Legal</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-foreground">
+                <Link href="/privacy" className="hover:text-foreground">
                   Privacy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
+                <Link href="/terms" className="hover:text-foreground">
                   Terms
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
+                <Link href="/privacy" className="hover:text-foreground">
                   Security
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; 2026 Dental Pro. Built for real people with real dental questions.</p>
+          <p>
+            &copy; 2026 Dental Pro. Built for people with everyday dental
+            questions.
+          </p>
         </div>
       </div>
     </footer>

@@ -11,12 +11,15 @@ export async function syncUser() {
     const existingUser = await prisma.user.findUnique({ where: { clerkId: user.id } });
     if (existingUser) return existingUser;
 
+    const email = user.emailAddresses[0]?.emailAddress;
+    if (!email) return;
+
     const dbUser = await prisma.user.create({
       data: {
         clerkId: user.id,
         firstName: user.firstName,
         lastName: user.lastName,
-        email: user.emailAddresses[0].emailAddress,
+        email,
         phone: user.phoneNumbers[0]?.phoneNumber,
       },
     });
@@ -25,4 +28,14 @@ export async function syncUser() {
   } catch (error) {
     console.log("Error in syncUser server action", error);
   }
+}
+
+export async function getOrCreateDbUser() {
+  const dbUser = await syncUser();
+  if (dbUser) return dbUser;
+
+  const user = await currentUser();
+  if (!user) return null;
+
+  return prisma.user.findUnique({ where: { clerkId: user.id } });
 }

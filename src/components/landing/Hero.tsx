@@ -1,11 +1,11 @@
 import { SignUpButton } from "@clerk/nextjs";
-import { Button } from "../ui/button";
-import { CalendarIcon, MicIcon, StarIcon } from "lucide-react";
+import { CalendarIcon, MicIcon } from "lucide-react";
 import Image from "next/image";
+import { Button } from "../ui/button";
 
 function Hero() {
   return (
-    <section className="relative h-screen flex items-center overflow-hidden pt-20">
+    <section className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16">
       {/* GRID BG  */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-muted/5 to-primary/5">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)] opacity-20"></div>
@@ -46,8 +46,9 @@ function Hero() {
 
                 {/* SUBTITLE */}
                 <p className="text-lg text-muted-foreground leading-relaxed max-w-xl font-medium">
-                  Chat with our AI dental assistant for instant advice, book smart appointments, and
-                  get personalized care recommendations. Available 24/7.
+                  Ask the AI assistant about common dental concerns, then book a
+                  visit with a dentist from your dashboard. Voice guidance is
+                  available on paid plans.
                 </p>
               </div>
 
@@ -68,64 +69,12 @@ function Hero() {
                 </SignUpButton>
               </div>
 
-              {/* USER TESTIMONIALS */}
-              <div className="pt-8">
-                <div className="flex items-center gap-6">
-                  {/* USER AVATARS */}
-                  <div className="flex -space-x-3">
-                    <Image
-                      src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face"
-                      alt="Jessica Davis"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
-                    />
-                    <Image
-                      src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&h=100&fit=crop&crop=face"
-                      alt="Sam Miller"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
-                    />
-                    <Image
-                      src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face"
-                      alt="Anna Lopez"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
-                    />
-                    <Image
-                      src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100&h=100&fit=crop&crop=face"
-                      alt="Mike Rodriguez"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
-                    />
-                    <Image
-                      src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=100&h=100&fit=crop&crop=face"
-                      alt="Katie Lee"
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full object-cover ring-4 ring-background"
-                    />
-                  </div>
-
-                  {/* RATING AND STATS */}
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <StarIcon key={star} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                        ))}
-                      </div>
-                      <span className="text-sm font-bold text-foreground">4.9/5</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      Trusted by{" "}
-                      <span className="font-semibold text-foreground">1,200+ patients</span>
-                    </p>
-                  </div>
-                </div>
+              <div className="pt-4">
+                <p className="text-sm text-muted-foreground max-w-md">
+                  Sample clinic demo for booking appointments and exploring AI
+                  voice guidance. The assistant shares general information to
+                  help you prepare for a visit.
+                </p>
               </div>
             </div>
 
@@ -139,9 +88,10 @@ function Hero() {
               <Image
                 src={"/hero.png"}
                 alt="Dental Pro AI"
-                width={600}
-                height={600}
-                className="w-full h-auto"
+                width={768}
+                height={1024}
+                className="w-full h-auto max-w-lg mx-auto"
+                priority
               />
             </div>
           </div>

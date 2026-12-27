@@ -31,9 +31,9 @@
 
 ## 💡 Project Overview
 
-**Dental Pro** is a modern dental platform that combines an **appointment booking system**, a **full admin dashboard**, and an optional **AI voice assistant** (paid plans only) in one place.
+**Dental Pro** is a dental platform that combines an **appointment booking system**, an **admin dashboard**, and an optional **AI voice assistant** (paid plans only) in one place.
 
-It includes a clean, conversion-focused landing page, secure authentication via **Clerk**, a 3-step booking flow (Dentist → Service & Time → Confirm), **email notifications** for bookings and invoices, and **subscription billing** (Free + two paid tiers) with smart upgrade behavior (pay only the difference).
+It includes a landing page, Clerk authentication, a 3-step booking flow (Dentist → Service & Time → Confirm), **email notifications** for bookings, and **subscription billing** (Free + two paid tiers).
 
 <br/>
 
@@ -41,15 +41,16 @@ It includes a clean, conversion-focused landing page, secure authentication via 
 
 | Technology | Description |
 |-----------|-------------|
-| **Next.js (App Router)** | ⚡ Full-stack React framework with server components, server actions, and API routes. |
-| **TypeScript** | 🔒 Strong typing for maintainable, scalable code. |
-| **Tailwind CSS** | 🎨 Utility-first styling for responsive UI. |
-| **Shadcn UI** | 🧩 Accessible, modern UI components. |
-| **TanStack Query** | 🔄 Data fetching, caching, and server-state management. |
-| **Clerk** | 🔐 Authentication + subscription billing (Free + Paid tiers). |
-| **PostgreSQL** | 🗃️ Relational database for appointments, users, plans, and records. |
-| **Resend** | 📩 Booking confirmations + invoices delivered via email. |
-| **Vapi** | 🗣️ AI voice agent for real-time dental Q&A (paid plans only). |
+| **Next.js (App Router)** | Full-stack React framework with server components, server actions, and API routes. |
+| **TypeScript** | Strong typing for maintainable, scalable code. |
+| **Tailwind CSS** | Utility-first styling for responsive UI. |
+| **Shadcn UI** | Accessible, modern UI components. |
+| **TanStack Query** | Data fetching, caching, and server-state management. |
+| **Clerk** | Authentication + subscription billing (Free + Paid tiers). |
+| **PostgreSQL** | Relational database for appointments, users, and doctors. |
+| **Prisma** | Database schema, migrations, and queries. |
+| **Resend** | Booking confirmation emails. |
+| **Vapi** | AI voice agent for real-time dental Q&A (paid plans only). |
 
 <br/>
 
@@ -57,35 +58,33 @@ It includes a clean, conversion-focused landing page, secure authentication via 
 
 ![Dental Pro Preview](https://online-project-images.s3.us-east-2.amazonaws.com/dentalpro/DentalPro-4.png)
 
-*A modern dental booking platform with admin dashboard and Pro voice assistant.*
+*A dental booking platform with admin dashboard and paid voice assistant.*
 
 <br/>
 
 ## 📑 Key Features
 
-- 🏠 **Modern Landing Page** — Gradients, images, and clean marketing sections.
-- 🔐 **Authentication** — Clerk login via Google, GitHub, or email/password.
-- 🔑 **Email Verification** — 6-digit code verification for email/password sign-ups.
-- 📅 **Appointment Booking** — Create and manage bookings end-to-end.
-- 🦷 **3-Step Booking Flow** — Dentist → Service & Time → Confirm (with back/edit option).
-- ⏱️ **Slot Availability** — Detect and prevent double-booking.
-- 📩 **Email Notifications** — Booking confirmation emails sent via Resend.
-- 📊 **Admin Dashboard** — Manage appointments and view upcoming bookings.
-- 💳 **Subscriptions** — Free plan + two paid plans via Clerk Billing.
-- 🧾 **Automatic Invoices** — Invoice emails automatically sent after subscription.
-- 💸 **Smart Upgrades** — Upgrade flow charges only the difference.
-- 🗣️ **AI Voice Agent (Pro)** — Vapi-powered real-time dental assistant (paid plans only).
-- ⚡ **Optimized Data Fetching** — TanStack Query for smooth UX and caching.
-- 🧑‍💻 **GitHub Workflow Ready** — Branches, PRs, reviews, merges supported.
-- 🚀 **Deployment** — Production-ready setup for Vercel.
+- **Landing Page** — How it works, sample questions, pricing, and sign-up.
+- **Authentication** — Clerk login via Google, GitHub, or email/password.
+- **Demo User** — One-click demo sign-in from the landing navigation, with reset controls for appointments and subscription tiers.
+- **Email Verification** — 6-digit code verification for email/password sign-ups.
+- **Appointment Booking** — Create and manage bookings end-to-end.
+- **3-Step Booking Flow** — Dentist → Service & Time → Confirm.
+- **Slot Availability** — Detect and prevent double-booking.
+- **Email Notifications** — Booking confirmation emails sent via Resend.
+- **Admin Dashboard** — Manage doctors and review appointments.
+- **Subscriptions** — Free plan + two paid plans via Clerk Billing.
+- **AI Voice Agent** — Vapi-powered dental assistant on AI Basic and AI Pro.
+- **Data Fetching** — TanStack Query for caching and client updates.
+- **Deployment** — Production setup for Vercel.
 
 <br/>
 
-## 🔧 Installation & Setup 🔧
+## 🔧 Installation & Setup
 
 1. **Clone the repository**:
 ```bash
-git clone https://github.com/USERNAME/dental-pro.git
+git clone https://github.com/isaiahpeoples/dental-pro.git
 cd dental-pro
 ```
 
@@ -94,7 +93,7 @@ cd dental-pro
 npm install
 ```
 
-3. **Environment variables: Configure the .env file with the following keys**:
+3. **Environment variables:** create a `.env` file with:
 
 ```js
 # App
@@ -109,71 +108,56 @@ DATABASE_URL=your_postgres_database_url
 
 # Resend (Emails)
 RESEND_API_KEY=your_resend_api_key
+RESEND_FROM_EMAIL="Dental Pro <no-reply@your-verified-domain.com>"
 ADMIN_EMAIL=your_admin_email
+DEMO_USER_EMAIL=demo@dentalpro.app
 
 # Vapi (Voice AI - Paid Plans)
 NEXT_PUBLIC_VAPI_ASSISTANT_ID=your_vapi_assistant_id
 NEXT_PUBLIC_VAPI_API_KEY=your_vapi_api_key
 ```
 
-4. **Run database migrations**:
-```bash
-# If using Prisma:
- npx prisma migrate dev
+`RESEND_FROM_EMAIL` is optional for local testing. Use a verified Resend domain before sending mail in production.
 
-# If using Drizzle:
- npx drizzle-kit push
+4. **Generate the Prisma client and apply migrations**:
+```bash
+npx prisma generate
+npx prisma migrate dev
 ```
 
 5. **Start the development server**:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+The landing page lives in `src/app/page.tsx`. This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to load Geist.
 
 <br/>
 
-## 📂 Project Structure 📂
+## 📂 Project Structure
 
-- **/app: Next.js routes, server actions, and API handlers**
-
-- **/components: UI components, forms, and shared modules**
-
-- **/lib: Helpers and integrations (auth, email, billing, utilities)**
-
-- **/prisma: Database schema/migrations/queries (PostgreSQL)**
-
-- **/public: Static assets (images, icons, branding)**
+- **src/app:** Next.js routes, server actions, and API handlers
+- **src/components:** UI components, forms, and shared modules
+- **src/lib:** Helpers and integrations (auth, email, billing, utilities)
+- **prisma:** Database schema and migrations (PostgreSQL)
+- **public:** Static assets (images, icons, branding)
 
 <br/>
 
-## 📌 Learn More 📌
+## 📌 Learn More
 
-To learn more about the technologies used in this project:
-
-## 📌 Learn More 📌
-
-- [Next.js Documentation](https://nextjs.org/docs)  
-- [TypeScript Documentation](https://www.typescriptlang.org/docs/)  
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)  
-- [Shadcn UI Documentation](https://ui.shadcn.com/docs)  
-- [TanStack Query Documentation](https://tanstack.com/query/latest/docs/framework/react/overview)  
-- [Clerk Documentation](https://clerk.com/docs)  
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/)  
-- [Resend Documentation](https://resend.com/docs)  
-- [Vapi Documentation](https://docs.vapi.ai)  
-- [CodeRabbit](https://coderabbit.ai/)  
+- [Next.js Documentation](https://nextjs.org/docs)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [Shadcn UI Documentation](https://ui.shadcn.com/docs)
+- [TanStack Query Documentation](https://tanstack.com/query/latest/docs/framework/react/overview)
+- [Clerk Documentation](https://clerk.com/docs)
+- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
+- [Prisma Documentation](https://www.prisma.io/docs)
+- [Resend Documentation](https://resend.com/docs)
+- [Vapi Documentation](https://docs.vapi.ai)
 - [Vercel Deployment Docs](https://nextjs.org/docs/app/building-your-application/deploying)
 
 <br/>
@@ -185,5 +169,5 @@ Check out the live version:
 
 <br/>
 
-### ⭐️ Support ⭐️
+### ⭐️ Support
 If you found this project helpful or interesting, please give it a ⭐️! Your support helps to grow the project and boosts visibility. Thank you!
