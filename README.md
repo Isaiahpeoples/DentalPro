@@ -56,7 +56,7 @@ It includes a landing page, Clerk authentication, a 3-step booking flow (Dentist
 
 ## 📸 Project Screenshot
 
-![Dental Pro Preview](https://online-project-images.s3.us-east-2.amazonaws.com/dentalpro/DentalPro-4.png)
+![Dental Pro Preview](https://online-project-images.s3.us-east-2.amazonaws.com/dentalpro/dental-pro.png)
 
 *A dental booking platform with admin dashboard and paid voice assistant.*
 
